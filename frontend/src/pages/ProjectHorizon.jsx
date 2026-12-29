@@ -73,6 +73,8 @@ function ProjectHorizon() {
       subtitle="FLAIM project workflow, deliverables & resources"
       topbarActionLabel="📊 Open Proposal Sheet"
       topbarActionHref={horizonLinks.proposalSheet}
+      mobileCompactTopbar
+      mobileFullBleed
     >
       <div className="ph-page">
         {/* Critical Global Banner */}
@@ -138,7 +140,10 @@ function ProjectHorizon() {
               rel="noopener noreferrer"
               target="_blank"
             >
-              <span>📊 Proposal Gantt Chart (Google Sheet)</span>
+              <span>
+                📊 Proposal Gantt Chart
+                <span className="ph-quick-suffix"> (Google Sheet)</span>
+              </span>
               <span aria-hidden="true" className="ph-quick-arrow">
                 ↗
               </span>
@@ -153,6 +158,7 @@ function ProjectHorizon() {
               aria-controls={`ph-panel-${tab.id}`}
               aria-selected={activeTab === tab.id}
               className={`ph-subnav-tab ${activeTab === tab.id ? 'active' : ''}`}
+              data-mobile-label={tab.mobileLabel}
               id={`ph-tab-${tab.id}`}
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}

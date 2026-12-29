@@ -4,9 +4,10 @@ function Topbar({
   onPrimaryAction,
   primaryActionLabel = '+ New Task',
   primaryActionHref,
+  compactMobile = false,
 }) {
   return (
-    <header className="topbar">
+    <header className={`topbar ${compactMobile ? 'compact-mobile' : ''}`}>
       <div>
         <p className="muted small">{subtitle}</p>
         <h2>{title}</h2>

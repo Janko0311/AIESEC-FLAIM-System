@@ -2345,6 +2345,284 @@
   }
 }
 
+/* ---------- Mobile (Apple-inspired minimal layout) ---------- */
+@media (max-width: 767px) {
+  .topbar.compact-mobile {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 14px 16px 0;
+  }
+
+  .topbar.compact-mobile .topbar-actions,
+  .topbar.compact-mobile .search-input {
+    display: none;
+  }
+
+  .topbar.compact-mobile .muted.small {
+    font-size: 11px;
+  }
+
+  .topbar.compact-mobile h2 {
+    font-size: 19px;
+    margin-top: 2px;
+  }
+
+  .ph-page {
+    min-height: calc(100dvh - 56px);
+    padding: 16px 16px calc(7rem + env(safe-area-inset-bottom, 0px));
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  /* Deadline banner: compact countdown on top, deadline copy below */
+  .ph-deadline-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .ph-countdown {
+    order: 1;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .ph-deadline-main {
+    order: 2;
+    gap: 10px;
+  }
+
+  .ph-deadline-siren {
+    font-size: 22px;
+  }
+
+  .ph-deadline-title {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .ph-deadline-text {
+    margin-top: 4px;
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+
+  .ph-countdown-unit {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 4px;
+    border-radius: 10px;
+  }
+
+  .ph-countdown-value {
+    font-size: 19px;
+  }
+
+  .ph-countdown-label {
+    margin-top: 2px;
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+  }
+
+  .ph-countdown-expired {
+    width: 100%;
+    padding: 8px 10px;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  /* Quick access: 2-column compact grid */
+  .ph-quick-bar {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .ph-quick-title {
+    display: none;
+  }
+
+  .ph-quick-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+
+  .ph-quick-link {
+    justify-content: space-between;
+    gap: 4px;
+    min-height: 48px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  .ph-quick-arrow {
+    flex-shrink: 0;
+    font-size: 12px;
+  }
+
+  .ph-quick-suffix {
+    display: none;
+  }
+
+  /* Sub-page navigation: scrollable pill bar */
+  .ph-subnav {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 4px;
+    border-radius: 999px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .ph-subnav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ph-subnav-tab {
+    padding: 9px 14px;
+    border-radius: 999px;
+    border-color: rgba(148, 163, 184, 0.12);
+    background: rgba(30, 41, 59, 0.55);
+    font-size: 0;
+  }
+
+  .ph-subnav-tab::after {
+    content: attr(data-mobile-label);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .ph-subnav-tab.active {
+    border-color: rgba(96, 165, 250, 0.65);
+  }
+
+  .ph-tab-panel {
+    margin-top: 16px;
+  }
+
+  .ph-section {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .ph-section-head {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .ph-section-head h2 {
+    font-size: 19px;
+  }
+
+  .ph-section-head .ph-muted {
+    font-size: 12.5px;
+  }
+
+  .ph-timeline {
+    margin: 0 -4px;
+    padding: 2px 4px 8px;
+  }
+
+  .ph-inline-actions .ph-link-btn {
+    flex: 1;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Floating assistant: bottom sheet + safe-area-aware launcher */
+  .ph-assistant-launcher {
+    right: 16px;
+    bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    box-shadow: 0 16px 40px rgba(2, 6, 23, 0.55), 0 0 24px rgba(37, 99, 235, 0.4);
+  }
+
+  .ph-assistant-launcher.open {
+    display: none;
+  }
+
+  .ph-assistant-icon {
+    font-size: 15px;
+  }
+
+  .ph-chat-panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 75vh;
+    height: 75dvh;
+    max-height: 75vh;
+    border-radius: 24px 24px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    animation: ph-sheet-up 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ph-chat-header {
+    padding: 14px 16px;
+  }
+
+  .ph-chat-cats {
+    padding: 10px 16px 8px;
+    gap: 8px;
+  }
+
+  .ph-chat-cat {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+
+  .ph-chat-questions {
+    gap: 8px;
+    padding: 8px 16px;
+  }
+
+  .ph-chat-question-chip {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .ph-chat-body {
+    padding: 12px 14px;
+  }
+
+  .ph-chat-bubble {
+    max-width: 88%;
+    font-size: 12.5px;
+  }
+}
+
+@keyframes ph-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ph-page *,
   .ph-page *::before,

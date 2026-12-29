@@ -16,10 +16,14 @@ export const horizonLinks = {
 };
 
 export const subTabs = [
-  { id: 'overview', label: 'Overview & Workflow' },
-  { id: 'd1', label: 'D1: AHK Website (Janko)' },
-  { id: 'd2', label: 'D2: Lead & EP Tracker (Henry)' },
-  { id: 'd3', label: 'D3: Financial Risk Report (Sylvain & Linda)' },
+  { id: 'overview', label: 'Overview & Workflow', mobileLabel: 'Overview' },
+  { id: 'd1', label: 'D1: AHK Website (Janko)', mobileLabel: 'D1: Janko' },
+  { id: 'd2', label: 'D2: Lead & EP Tracker (Henry)', mobileLabel: 'D2: Henry' },
+  {
+    id: 'd3',
+    label: 'D3: Financial Risk Report (Sylvain & Linda)',
+    mobileLabel: 'D3: Sylvain & Linda',
+  },
 ];
 
 export const milestones = [

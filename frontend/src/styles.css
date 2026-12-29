@@ -59,6 +59,11 @@ input {
   min-height: 100vh;
 }
 
+/* Mobile-only navigation shell */
+.mobile-nav {
+  display: none;
+}
+
 /* Modern Sidebar with Glassmorphism */
 .sidebar {
   width: 240px;
@@ -339,10 +344,6 @@ h4 {
 }
 
 @media (max-width: 900px) {
-  .sidebar {
-    display: none;
-  }
-
   .main-content {
     padding: 20px;
   }
@@ -369,5 +370,269 @@ h4 {
 
   .stats-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================================
+   MOBILE NAVIGATION — Apple-inspired sticky header + overlay
+   ======================================================== */
+@media (max-width: 767px) {
+  .sidebar {
+    display: none;
+  }
+
+  .app-shell {
+    display: block;
+  }
+
+  .mobile-nav {
+    display: block;
+  }
+
+  .mobile-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 56px;
+    padding: 0 16px;
+    background: rgba(15, 23, 42, 0.85);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+
+  .mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .mobile-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #0072ff, #00f0ff);
+    color: #090d16;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+  }
+
+  .mobile-brand-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .mobile-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mobile-shortcut {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #93c5fd;
+    text-decoration: none;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .mobile-shortcut:active {
+    background: rgba(59, 130, 246, 0.25);
+  }
+
+  .mobile-shortcut.accent {
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.8), rgba(34, 211, 238, 0.36));
+    border-color: rgba(96, 165, 250, 0.65);
+    box-shadow: 0 0 18px rgba(59, 130, 246, 0.35);
+  }
+
+  .mobile-hamburger {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: transparent;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .mobile-hamburger:active {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .mobile-hamburger-line {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .mobile-hamburger.open .mobile-hamburger-line:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+
+  .mobile-hamburger.open .mobile-hamburger-line:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  .mobile-nav-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: rgba(11, 17, 32, 0.95);
+    -webkit-backdrop-filter: blur(28px);
+    backdrop-filter: blur(28px);
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    animation: mobile-nav-fade 0.24s ease;
+  }
+
+  .mobile-nav-overlay-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 56px;
+    padding: 12px 16px;
+  }
+
+  .mobile-nav-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #e2e8f0;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .mobile-nav-close:active {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(96, 165, 250, 0.5);
+  }
+
+  .mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 48px 32px 32px;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .mobile-nav-link:active {
+    transform: scale(0.98);
+  }
+
+  .mobile-nav-link.active {
+    color: #ffffff;
+  }
+
+  .mobile-nav-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.34);
+  }
+
+  .mobile-nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22d3ee;
+    box-shadow: 0 0 10px #22d3ee;
+  }
+
+  .main-content {
+    padding: 16px 16px calc(7rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .main-content.mobile-full-bleed {
+    padding: 0;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 640px) {
+  .mobile-nav-links {
+    gap: 16px;
+    padding-top: 24px;
+  }
+
+  .mobile-nav-link {
+    font-size: 21px;
+  }
+}
+
+@keyframes mobile-nav-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-overlay,
+  .mobile-hamburger-line {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
   }
 }

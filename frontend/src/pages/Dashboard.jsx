@@ -50,6 +50,7 @@ function Dashboard() {
       title="Dashboard"
       subtitle="Project Horizon launchpad"
       hideTopbar
+      mobileFullBleed
     >
       <div className="dash-page">
         {/* A. Hero Welcome Card */}
