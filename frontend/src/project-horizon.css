@@ -2153,6 +2153,246 @@
   box-shadow: 0 0 8px #22c55e;
 }
 
+/* ---------- Interactive VPN Tutorial ---------- */
+.ph-chat-question-chip.featured {
+  color: #ffffff;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.42), rgba(220, 38, 38, 0.18));
+  border-color: rgba(96, 165, 250, 0.65);
+  box-shadow: 0 0 16px rgba(59, 130, 246, 0.22);
+}
+
+.ph-chat-questions .ph-chat-question-chip.featured {
+  flex: 0 0 100%;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.ph-chat-question-chip.featured:hover {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.58), rgba(220, 38, 38, 0.25));
+  border-color: #60a5fa;
+}
+
+.ph-vpn-tutorial {
+  border-left-color: #22d3ee;
+  padding: 14px;
+}
+
+.ph-vpn-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ph-vpn-step-count {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #7dd3fc;
+  white-space: nowrap;
+}
+
+.ph-vpn-progress {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.ph-vpn-progress span {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  transition: background 0.2s ease;
+}
+
+.ph-vpn-progress span.active {
+  background: linear-gradient(90deg, #2563eb, #22d3ee);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.35);
+}
+
+.ph-vpn-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ph-vpn-step-title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #ffffff;
+  letter-spacing: -0.005em;
+}
+
+.ph-vpn-step .ph-chat-answer-p {
+  margin: 4px 0;
+}
+
+.ph-vpn-step .ph-chat-answer-list {
+  margin: 4px 0 2px 18px;
+}
+
+.ph-vpn-field-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 2px;
+  padding: 0;
+}
+
+.ph-vpn-field-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.ph-vpn-field-list strong {
+  color: #e2e8f0;
+}
+
+.ph-vpn-field-list li.ph-vpn-field-copy {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ph-vpn-field-copy > span {
+  flex: 1;
+  min-width: 150px;
+}
+
+.ph-vpn-copy-btn {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.38);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ph-vpn-copy-btn:hover {
+  color: #ffffff;
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.26);
+}
+
+.ph-vpn-copy-btn.copied {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.ph-vpn-warning {
+  margin: 6px 0 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fde68a;
+  font-size: 12px;
+}
+
+.ph-vpn-warning strong {
+  color: #fde68a;
+}
+
+.ph-vpn-tick-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+.ph-vpn-tick-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.09);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.ph-vpn-tick {
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ph-vpn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.ph-vpn-actions .ph-chat-action-btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+
+.ph-chat-action-btn.vpn-next {
+  background: linear-gradient(135deg, #0891b2, #2563eb);
+  border-color: rgba(34, 211, 238, 0.5);
+}
+
+.ph-chat-action-btn.vpn-next:hover {
+  box-shadow: 0 6px 18px rgba(8, 145, 178, 0.45);
+}
+
+.ph-chat-action-btn.warn {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.42);
+}
+
+.ph-chat-action-btn.warn:hover {
+  color: #ffffff;
+  border-color: #f59e0b;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.22);
+}
+
+.ph-vpn-troubleshoot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ph-vpn-troubleshoot-item {
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.ph-vpn-troubleshoot-head {
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
 /* ---------- Animations ---------- */
 @keyframes ph-pulse {
   0%,
@@ -2609,6 +2849,24 @@
   .ph-chat-bubble {
     max-width: 88%;
     font-size: 12.5px;
+  }
+
+  .ph-chat-question-chip.featured {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  .ph-vpn-tutorial {
+    padding: 12px;
+  }
+
+  .ph-vpn-step-title {
+    font-size: 13.5px;
+  }
+
+  .ph-vpn-actions .ph-chat-action-btn {
+    padding: 9px 12px;
+    font-size: 12px;
   }
 }
 

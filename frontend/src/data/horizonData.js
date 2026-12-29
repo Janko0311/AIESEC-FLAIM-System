@@ -620,6 +620,16 @@ export const faqs = [
     ],
   },
   {
+    id: 'q6',
+    category: 'Sylvain & Linda 专属',
+    kind: 'vpn-tutorial',
+    featured: true,
+    question:
+      '🇨🇳 Sylvain 专属：在内地打不开 Google 表格？手把手教你用 Mac 连 HSUHK VPN',
+    blocks: [],
+    actions: [],
+  },
+  {
     id: 'q4',
     category: 'Janko 专属',
     question: '🌐 Janko 专属：AHK WordPress Website 目前的进度和待办是什么？',

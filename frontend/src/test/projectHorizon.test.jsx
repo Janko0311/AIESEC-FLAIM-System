@@ -122,4 +122,80 @@ describe('Project Horizon tab', () => {
     await user.click(within(dialog).getByRole('button', { name: /前往 D1 查看完整清单/i }));
     expect(screen.getByText(/D1: AHK WordPress Website/)).toBeInTheDocument();
   });
+
+  test('interactive HSUHK Mac VPN tutorial works through all four steps', async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+
+    renderHorizon();
+    await user.click(screen.getByRole('button', { name: /打开 Project Horizon 小助手/i }));
+    const dialog = screen.getByRole('dialog', { name: /Project Horizon 小助手/i });
+
+    // Featured preset appears under Sylvain & Linda and 全部问题
+    await user.click(within(dialog).getByRole('tab', { name: 'Sylvain & Linda 专属' }));
+    expect(
+      within(dialog).getAllByRole('button', {
+        name: /Sylvain 专属：在内地打不开 Google 表格？手把手教你用 Mac 连 HSUHK VPN/i,
+      }).length,
+    ).toBeGreaterThan(0);
+    await user.click(within(dialog).getByRole('tab', { name: '全部问题' }));
+    expect(
+      within(dialog).getAllByRole('button', {
+        name: /Sylvain 专属：在内地打不开 Google 表格？手把手教你用 Mac 连 HSUHK VPN/i,
+      }).length,
+    ).toBeGreaterThan(0);
+
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: /Sylvain 专属：在内地打不开 Google 表格？手把手教你用 Mac 连 HSUHK VPN/i,
+      }),
+    );
+
+    // Step 1
+    expect(within(dialog).getAllByText(/第 1 步（共 4 步）：下载安装软件/).length).toBeGreaterThan(0);
+    const download = within(dialog).getByRole('link', { name: /下载 FortiClient \(Mac 版\)/i });
+    expect(download).toHaveAttribute(
+      'href',
+      'https://links.fortinet.com/forticlient/mac/vpnagent',
+    );
+    expect(download).toHaveAttribute('target', '_blank');
+    const pdf = within(dialog).getByRole('link', { name: /查看 ITSC 官方 PDF 指引/i });
+    expect(pdf.getAttribute('href')).toContain('HSUHK%20SSLVPN%20(macOS)');
+    expect(pdf).toHaveAttribute('target', '_blank');
+
+    // Step 2 — configure + copy server address
+    await user.click(within(dialog).getByRole('button', { name: /下一步：配置 VPN 参数/i }));
+    expect(within(dialog).getByText(/第 2 步（共 4 步）：填写 HSUHK VPN 资料/)).toBeInTheDocument();
+    expect(within(dialog).getByText('sslvpn.hsu.edu.hk')).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: /复制地址/i }));
+    expect(writeText).toHaveBeenCalledWith('sslvpn.hsu.edu.hk');
+    expect(within(dialog).getByRole('button', { name: /已复制!/i })).toBeInTheDocument();
+
+    // Step 3 — login + test sheet link
+    await user.click(within(dialog).getByRole('button', { name: /下一步：登录恒大账号/i }));
+    expect(within(dialog).getByText(/第 3 步（共 4 步）：登录恒大 M365 账号/)).toBeInTheDocument();
+    const testLink = within(dialog).getByRole('link', { name: /马上测试打开 Proposal 表格/i });
+    expect(testLink).toHaveAttribute('href', 'https://google.com');
+    expect(testLink).toHaveAttribute('target', '_blank');
+
+    // Step 4 — troubleshooting + navigation
+    await user.click(
+      within(dialog).getByRole('button', { name: /连不上 \/ 报错卡住了？点我看解决方法/i }),
+    );
+    expect(
+      within(dialog).getByText(/第 4 步（排坑指南）：遇到报错或一直转圈怎么办？/),
+    ).toBeInTheDocument();
+    expect(within(dialog).getByText(/FortiClientPacketFilter/)).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: /返回第 3 步/i }));
+    expect(within(dialog).getByText(/第 3 步（共 4 步）：登录恒大 M365 账号/)).toBeInTheDocument();
+    await user.click(
+      within(dialog).getByRole('button', { name: /连不上 \/ 报错卡住了？点我看解决方法/i }),
+    );
+    await user.click(within(dialog).getByRole('button', { name: /重新开始 VPN 教程/i }));
+    expect(within(dialog).getAllByText(/第 1 步（共 4 步）：下载安装软件/).length).toBeGreaterThan(0);
+  });
 });

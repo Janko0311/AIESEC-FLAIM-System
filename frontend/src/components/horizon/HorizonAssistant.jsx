@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { faqCategories, faqs } from '../../data/horizonData';
 import RichText from './RichText';
+import VpnTutorialCard from './VpnTutorialCard';
 
 let messageCounter = 0;
 const nextMessageId = () => {
@@ -8,10 +9,24 @@ const nextMessageId = () => {
   return `ph-msg-${messageCounter}`;
 };
 
-function AnswerCard({ faq, onNavigateTab, onAskQuestion }) {
+const featuredFirstFaqs = [...faqs].sort(
+  (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)),
+);
+
+function AnswerCard({ faq, onNavigateTab, onAskQuestion, vpnStep, onVpnStepChange }) {
   const followups = onAskQuestion
     ? faqs.filter((other) => other.category === faq.category && other.id !== faq.id)
     : [];
+
+  if (faq.kind === 'vpn-tutorial') {
+    return (
+      <VpnTutorialCard
+        faq={faq}
+        onStepChange={onVpnStepChange}
+        step={vpnStep}
+      />
+    );
+  }
 
   return (
     <div className="ph-chat-answer">
@@ -97,10 +112,13 @@ function HorizonAssistant({ onNavigateTab }) {
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState('全部问题');
   const [messages, setMessages] = useState([]);
+  const [vpnStep, setVpnStep] = useState(1);
   const bodyRef = useRef(null);
 
   const visibleFaqs =
-    category === '全部问题' ? faqs : faqs.filter((faq) => faq.category === category);
+    category === '全部问题'
+      ? featuredFirstFaqs
+      : featuredFirstFaqs.filter((faq) => faq.category === category);
 
   useEffect(() => {
     if (bodyRef.current) {
@@ -120,6 +138,9 @@ function HorizonAssistant({ onNavigateTab }) {
   }, [open]);
 
   const askQuestion = (faq) => {
+    if (faq.kind === 'vpn-tutorial') {
+      setVpnStep(1);
+    }
     setMessages((prev) => [
       ...prev,
       { id: nextMessageId(), role: 'user', text: faq.question },
@@ -149,6 +170,7 @@ function HorizonAssistant({ onNavigateTab }) {
   const handleClear = () => {
     setMessages([]);
     setCategory('全部问题');
+    setVpnStep(1);
   };
 
   const handleInternalAction = (tab) => {
@@ -207,7 +229,7 @@ function HorizonAssistant({ onNavigateTab }) {
           <div className="ph-chat-questions">
             {visibleFaqs.map((faq) => (
               <button
-                className="ph-chat-question-chip"
+                className={`ph-chat-question-chip ${faq.featured ? 'featured' : ''}`}
                 key={faq.id}
                 onClick={() => askQuestion(faq)}
                 type="button"
@@ -241,7 +263,12 @@ function HorizonAssistant({ onNavigateTab }) {
                 return (
                   <div className="ph-chat-row bot" key={message.id}>
                     <span className="ph-chat-avatar">🧭</span>
-                    <AnswerCard faq={faq} onNavigateTab={handleInternalAction} />
+                    <AnswerCard
+                      faq={faq}
+                      onNavigateTab={handleInternalAction}
+                      onVpnStepChange={setVpnStep}
+                      vpnStep={vpnStep}
+                    />
                   </div>
                 );
               }
@@ -257,9 +284,9 @@ function HorizonAssistant({ onNavigateTab }) {
                           已显示 <strong>全部问题</strong>
                           ，点击下方任意问题查看答案 👇
                           <div className="ph-chat-inline-questions">
-                            {faqs.map((item) => (
+                            {featuredFirstFaqs.map((item) => (
                               <button
-                                className="ph-chat-question-chip small"
+                                className={`ph-chat-question-chip small ${item.featured ? 'featured' : ''}`}
                                 key={item.id}
                                 onClick={() => askQuestion(item)}
                                 type="button"
@@ -281,6 +308,8 @@ function HorizonAssistant({ onNavigateTab }) {
                             faq={faq}
                             onAskQuestion={askQuestion}
                             onNavigateTab={handleInternalAction}
+                            onVpnStepChange={setVpnStep}
+                            vpnStep={vpnStep}
                           />
                         </div>
                       )}
