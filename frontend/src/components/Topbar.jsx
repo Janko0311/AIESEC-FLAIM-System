@@ -3,6 +3,7 @@ function Topbar({
   subtitle = 'Welcome back',
   onPrimaryAction,
   primaryActionLabel = '+ New Task',
+  primaryActionHref,
 }) {
   return (
     <header className="topbar">
@@ -17,9 +18,20 @@ function Topbar({
           type="text"
           placeholder="Search records, claims, contracts..."
         />
-        <button className="btn-primary" onClick={onPrimaryAction}>
-          {primaryActionLabel}
-        </button>
+        {primaryActionHref ? (
+          <a
+            className="btn-primary"
+            href={primaryActionHref}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {primaryActionLabel}
+          </a>
+        ) : (
+          <button className="btn-primary" onClick={onPrimaryAction}>
+            {primaryActionLabel}
+          </button>
+        )}
       </div>
     </header>
   );

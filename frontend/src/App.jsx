@@ -5,6 +5,7 @@ import Reimbursement from './pages/Reimbursement';
 import Legal from './pages/Legal';
 import AdminIM from './pages/AdminIM';
 import Stocktake from './pages/Stocktake';
+import ProjectHorizon from './pages/ProjectHorizon';
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
       <Route path="/legal" element={<Legal />} />
       <Route path="/admin-im" element={<AdminIM />} />
       <Route path="/stocktake" element={<Stocktake />} />
+      <Route path="/project-horizon" element={<ProjectHorizon />} />
     </Routes>
   );
 }

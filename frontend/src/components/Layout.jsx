@@ -8,8 +8,10 @@ function Layout({
   subtitle,
   children,
   topbarActionLabel = '+ New Task',
+  topbarActionHref,
   topbarModalTitle = 'New Task',
   topbarModalMessage = 'This is a frontend-only simulation. No backend data is being saved.',
+  hideTopbar = false,
 }) {
   const [open, setOpen] = useState(false);
 
@@ -18,12 +20,15 @@ function Layout({
       <Sidebar />
 
       <main className="main-content">
-        <Topbar
-          title={title}
-          subtitle={subtitle}
-          primaryActionLabel={topbarActionLabel}
-          onPrimaryAction={() => setOpen(true)}
-        />
+        {!hideTopbar && (
+          <Topbar
+            title={title}
+            subtitle={subtitle}
+            primaryActionLabel={topbarActionLabel}
+            primaryActionHref={topbarActionHref}
+            onPrimaryAction={() => setOpen(true)}
+          />
+        )}
 
         {children}
 

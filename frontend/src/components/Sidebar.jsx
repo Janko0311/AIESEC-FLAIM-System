@@ -31,6 +31,9 @@ function Sidebar() {
           <NavLink to="/stocktake" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
             Stocktake
           </NavLink>
+          <NavLink to="/project-horizon" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+            Project Horizon
+          </NavLink>
         </nav>
       </div>
 

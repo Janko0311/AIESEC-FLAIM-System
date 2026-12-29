@@ -1,74 +1,129 @@
 import { useNavigate } from 'react-router-dom';
 import Layout from '../components/Layout';
-import DashboardCard from '../components/DashboardCard';
-import DeadlineTable from '../components/DeadlineTable';
-import { dashboardStats } from '../data/mockData';
+import HorizonAssistant from '../components/horizon/HorizonAssistant';
+import '../project-horizon.css';
+import '../dashboard.css';
+
+const snapshotCards = [
+  {
+    id: 'd1',
+    icon: '🌐',
+    title: 'D1: AHK WordPress Website',
+    picLabel: 'PIC',
+    pic: 'Janko',
+    badge: 'Codebase Ready • WP Migration',
+    note: 'Finalizing WordPress template & mobile testing.',
+    tone: 'ready',
+  },
+  {
+    id: 'd2',
+    icon: '📊',
+    title: 'D2: Internal Lead & EP Tracker',
+    picLabel: 'PIC',
+    pic: 'Henry',
+    badge: 'Proposal Phase (Word Doc Only)',
+    note: '⚠️ Submit proposal structure & timeline first (no prototype yet).',
+    tone: 'proposal',
+    warning: true,
+  },
+  {
+    id: 'd3',
+    icon: '📈',
+    title: 'D3: Financial Risk Report',
+    picLabel: 'PICs',
+    pic: 'Sylvain & Linda',
+    badge: 'Proposal Phase',
+    note: 'P&L, Balance Sheet (as at 30 Nov) & scenario risk plan.',
+    tone: 'proposal',
+  },
+];
 
 function Dashboard() {
   const navigate = useNavigate();
 
-  const handleCreateCase = () => {
-    navigate('/reimbursement', {
-      state: {
-        openCreateModal: true,
-      },
-    });
+  const openHorizon = (tab = 'overview') => {
+    navigate('/project-horizon', { state: { tab } });
   };
 
   return (
     <Layout
-      title="FLAIM Dashboard"
-      subtitle="Overview of monthly operations"
-      topbarActionLabel="+ New Task"
-      topbarModalTitle="Task Created"
-      topbarModalMessage="Mock task created successfully. This is a frontend-only simulation."
+      title="Dashboard"
+      subtitle="Project Horizon launchpad"
+      hideTopbar
     >
-      <section className="hero card">
-        <div>
-          <p className="eyebrow">AIESEC in HSUHK</p>
-          <h1>FLAIM Management Dashboard</h1>
-          <p className="muted">
-            Finance, Legal, Administrative and Information Management control center.
+      <div className="dash-page">
+        {/* A. Hero Welcome Card */}
+        <section aria-labelledby="dash-hero-title" className="dash-hero">
+          <div className="dash-hero-content">
+            <p className="dash-eyebrow">AIESEC IN HSUHK • SESSION 2026-2027</p>
+            <h1 id="dash-hero-title">Project Horizon Command Center</h1>
+            <p className="dash-subtitle">
+              Finance, Legal, Administration &amp; Information Management — Central hub for
+              proposals, deliverables, and team workflows.
+            </p>
+
+            <div className="dash-hero-actions">
+              <button
+                className="dash-cta-primary"
+                onClick={() => openHorizon('overview')}
+                type="button"
+              >
+                🚀 Enter Project Horizon Workspace →
+              </button>
+              <a
+                className="dash-cta-secondary"
+                href="https://docs.google.com/document/d/1pQZOl3bLLcp7QagaZ5x9LwbLzDmPBIUGL9-qnKK7Zno/edit?usp=sharing"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                📄 Open Project Overview Doc ↗
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* B. Compact Deadline & Action Strip */}
+        <section aria-label="Next milestone" className="dash-deadline-strip">
+          <p className="dash-deadline-left">
+            ⏰ Next Milestone: Project Proposal Submission — 30 Dec 2026, 23:59 (HKT)
           </p>
-        </div>
-
-        <div className="hero-actions">
-          <button className="btn-primary" onClick={handleCreateCase}>
-            Create Reimbursement Case
-          </button>
-        </div>
-      </section>
-
-      <section className="stats-grid">
-        {dashboardStats.map((item) => (
-          <DashboardCard key={item.title} {...item} />
-        ))}
-      </section>
-
-      <section className="content-grid">
-        <div className="card">
-          <h2>Monthly Operational Deadlines</h2>
-          <p className="muted section-desc">
-            Strict timelines for FLAIM execution and compliance.
+          <p className="dash-deadline-right">
+            Send Word Doc via WhatsApp to Janko (Project Leader) &amp; update Google Sheet.
           </p>
-          <DeadlineTable />
-        </div>
+        </section>
 
-        <div className="card">
-          <h2>Reimbursement SOP</h2>
-          <p className="muted section-desc">
-            Sequential processing flow for all reimbursement claims.
-          </p>
+        {/* C. Minimalist 3-Card Team Snapshot */}
+        <section aria-label="Team snapshot" className="dash-cards">
+          {snapshotCards.map((card) => (
+            <button
+              aria-label={`Open ${card.title} in Project Horizon`}
+              className={`dash-card tone-${card.tone} ${
+                card.warning ? 'is-warning' : ''
+              }`}
+              key={card.id}
+              onClick={() => openHorizon(card.id)}
+              type="button"
+            >
+              <span className="dash-card-top">
+                <span aria-hidden="true" className="dash-card-icon">
+                  {card.icon}
+                </span>
+                <span aria-hidden="true" className="dash-card-arrow">
+                  →
+                </span>
+              </span>
+              <span className="dash-card-title">{card.title}</span>
+              <span className="dash-card-pic">
+                {card.picLabel}: <strong>{card.pic}</strong>
+              </span>
+              <span className="dash-card-badge">{card.badge}</span>
+              <span className="dash-card-note">{card.note}</span>
+            </button>
+          ))}
+        </section>
+      </div>
 
-          <ol className="sop-list">
-            <li>Check receipt file naming convention</li>
-            <li>Verify amount against approved budget</li>
-            <li>Notify Heidi to initiate repayment</li>
-            <li>Confirm successful repayment to applicant</li>
-            <li>Close all cases by the 15th of the month</li>
-          </ol>
-        </div>
-      </section>
+      <HorizonAssistant onNavigateTab={(tab) => openHorizon(tab)} />
     </Layout>
   );
 }
