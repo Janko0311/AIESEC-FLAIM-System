@@ -123,6 +123,103 @@ describe('Project Horizon tab', () => {
     expect(screen.getByText(/D1: AHK WordPress Website/)).toBeInTheDocument();
   });
 
+  test('interactive FLAIM sheet guide walks through role selection and step cards', async () => {
+    const user = userEvent.setup();
+    renderHorizon();
+    await user.click(screen.getByRole('button', { name: /打开 Project Horizon 小助手/i }));
+    const dialog = screen.getByRole('dialog', { name: /Project Horizon 小助手/i });
+
+    const guideBanner = within(dialog).getByRole('button', {
+      name: /必看：这个 Google 表格是什么？你是谁、该填哪一行？点我手把手教你！/i,
+    });
+    await user.click(guideBanner);
+
+    expect(
+      within(dialog).getByText(/欢迎来到 Project Horizon 填表指南/i),
+    ).toBeInTheDocument();
+    const sheetUrl =
+      'https://docs.google.com/spreadsheets/d/1iuKl6t_AovZ0EwOeAPVvwffQ7Mm0vpExQh-IYxVeUfE/edit?usp=sharing';
+
+    // Janko flow
+    await user.click(
+      within(dialog).getByRole('button', { name: /我是 Janko \(AHK Website\)/i }),
+    );
+    expect(within(dialog).getByText('Janko 专属 · AHK Website')).toBeInTheDocument();
+    expect(within(dialog).getByText('Step 1 / 2')).toBeInTheDocument();
+    expect(within(dialog).getByText(/Rows 4–10/)).toBeInTheDocument();
+    expect(within(dialog).getByText('Send handover package')).toBeInTheDocument();
+    expect(within(dialog).getByText('26/01/2027')).toBeInTheDocument();
+    const jankoLink = within(dialog).getByRole('link', {
+      name: /打开 Google Sheet \(切到 FLAIM 页\)/i,
+    });
+    expect(jankoLink).toHaveAttribute('href', sheetUrl);
+    expect(jankoLink).toHaveAttribute('target', '_blank');
+
+    await user.click(
+      within(dialog).getByRole('button', { name: /下一步：你需要填什么/i }),
+    );
+    expect(within(dialog).getByText('Step 2 / 2')).toBeInTheDocument();
+    expect(within(dialog).getByText(/确认 Heidi/)).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: /上一步/i }));
+    expect(within(dialog).getByText('Step 1 / 2')).toBeInTheDocument();
+    await user.click(
+      within(dialog).getByRole('button', { name: /下一步：你需要填什么/i }),
+    );
+
+    // Henry flow
+    await user.click(
+      within(dialog).getByRole('button', { name: /重新选择身份/i }),
+    );
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: /我是 Henry \(Internal Lead & EP Tracker\)/i,
+      }),
+    );
+    expect(
+      within(dialog).getByText('Henry 专属 · Internal Lead & EP Tracker'),
+    ).toBeInTheDocument();
+    await user.click(
+      within(dialog).getByRole('button', { name: /下一步：你需要填什么/i }),
+    );
+    expect(within(dialog).getByText(/现在完全是空的/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/DD\/MM\/YYYY/)).toBeInTheDocument();
+
+    // Sylvain & Linda flow + VPN secondary trigger
+    await user.click(
+      within(dialog).getByRole('button', { name: /重新选择身份/i }),
+    );
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: /我是 Sylvain \/ Linda \(Financial Risk Report\)/i,
+      }),
+    );
+    expect(
+      within(dialog).getByText('Sylvain & Linda 专属 · Financial Risk Report'),
+    ).toBeInTheDocument();
+    await user.click(
+      within(dialog).getByRole('button', { name: /下一步：你需要填什么/i }),
+    );
+    expect(within(dialog).getByText(/Rows 20–27 目前完全是空的/)).toBeInTheDocument();
+    await user.click(
+      within(dialog).getByRole('button', { name: /打开 Mac 连 HSUHK VPN 教程/i }),
+    );
+    expect(
+      within(dialog).getAllByText(/第 1 步（共 4 步）：下载安装软件/).length,
+    ).toBeGreaterThan(0);
+
+    // Passerby flow
+    await user.click(
+      within(dialog).getByRole('button', { name: /重新选择身份/i }),
+    );
+    await user.click(
+      within(dialog).getByRole('button', { name: /我只是路过看看整体结构/i }),
+    );
+    expect(within(dialog).getByText('全局速览 · 填表 3 条铁律')).toBeInTheDocument();
+    expect(within(dialog).getByText(/切对标签页/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/善用下拉菜单/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/日期格式统一/)).toBeInTheDocument();
+  });
+
   test('interactive HSUHK Mac VPN tutorial works through all four steps', async () => {
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);

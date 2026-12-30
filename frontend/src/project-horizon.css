@@ -2393,6 +2393,121 @@
   color: #ffffff;
 }
 
+/* ---------- Interactive Sheet Fill Guide ---------- */
+.ph-guide-card {
+  border-left-color: #22d3ee;
+  padding: 14px;
+}
+
+.ph-guide-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.ph-guide-intro {
+  margin: 4px 0 2px;
+}
+
+.ph-guide-roles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ph-guide-role-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #e2e8f0;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(15, 23, 42, 0.72));
+  border: 1px solid rgba(59, 130, 246, 0.34);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.ph-guide-role-btn:hover {
+  color: #ffffff;
+  border-color: #22d3ee;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.36), rgba(8, 145, 178, 0.2));
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
+  transform: translateY(-1px);
+}
+
+.ph-guide-role-btn:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+.ph-guide-note {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.ph-guide-check-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 2px;
+  padding: 0;
+}
+
+.ph-guide-check-list li {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.ph-guide-check-list strong {
+  color: #e2e8f0;
+}
+
+.ph-guide-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ph-guide-status.done {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.ph-guide-status.in-progress {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.ph-guide-status.pending {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
 /* ---------- Animations ---------- */
 @keyframes ph-pulse {
   0%,

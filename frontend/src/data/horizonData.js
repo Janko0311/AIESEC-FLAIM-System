@@ -518,6 +518,17 @@ export const faqCategories = [
 
 export const faqs = [
   {
+    id: 'sheet-guide',
+    category: '填表指南',
+    kind: 'sheet-guide',
+    featured: true,
+    pinned: true,
+    question:
+      '🙋‍♂️ 必看：这个 Google 表格是什么？你是谁、该填哪一行？点我手把手教你！',
+    blocks: [],
+    actions: [],
+  },
+  {
     id: 'q1',
     category: '交稿与死线',
     question: '📅 12月30日之前我到底要交什么？怎么交？',
@@ -623,7 +634,6 @@ export const faqs = [
     id: 'q6',
     category: 'Sylvain & Linda 专属',
     kind: 'vpn-tutorial',
-    featured: true,
     question:
       '🇨🇳 Sylvain 专属：在内地打不开 Google 表格？手把手教你用 Mac 连 HSUHK VPN',
     blocks: [],

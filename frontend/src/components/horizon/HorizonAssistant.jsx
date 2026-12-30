@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { faqCategories, faqs } from '../../data/horizonData';
 import RichText from './RichText';
+import SheetGuideCard from './SheetGuideCard';
 import VpnTutorialCard from './VpnTutorialCard';
 
 let messageCounter = 0;
@@ -13,10 +14,21 @@ const featuredFirstFaqs = [...faqs].sort(
   (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)),
 );
 
-function AnswerCard({ faq, onNavigateTab, onAskQuestion, vpnStep, onVpnStepChange }) {
+function AnswerCard({
+  faq,
+  onNavigateTab,
+  onAskQuestion,
+  onTriggerFaq,
+  vpnStep,
+  onVpnStepChange,
+}) {
   const followups = onAskQuestion
     ? faqs.filter((other) => other.category === faq.category && other.id !== faq.id)
     : [];
+
+  if (faq.kind === 'sheet-guide') {
+    return <SheetGuideCard faq={faq} onTriggerFaq={onTriggerFaq} />;
+  }
 
   if (faq.kind === 'vpn-tutorial') {
     return (
@@ -118,7 +130,9 @@ function HorizonAssistant({ onNavigateTab }) {
   const visibleFaqs =
     category === '全部问题'
       ? featuredFirstFaqs
-      : featuredFirstFaqs.filter((faq) => faq.category === category);
+      : featuredFirstFaqs.filter(
+          (faq) => faq.category === category || faq.pinned,
+        );
 
   useEffect(() => {
     if (bodyRef.current) {
@@ -266,6 +280,7 @@ function HorizonAssistant({ onNavigateTab }) {
                     <AnswerCard
                       faq={faq}
                       onNavigateTab={handleInternalAction}
+                      onTriggerFaq={askQuestion}
                       onVpnStepChange={setVpnStep}
                       vpnStep={vpnStep}
                     />
@@ -308,6 +323,7 @@ function HorizonAssistant({ onNavigateTab }) {
                             faq={faq}
                             onAskQuestion={askQuestion}
                             onNavigateTab={handleInternalAction}
+                            onTriggerFaq={askQuestion}
                             onVpnStepChange={setVpnStep}
                             vpnStep={vpnStep}
                           />
