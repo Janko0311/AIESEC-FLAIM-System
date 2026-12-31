@@ -10,7 +10,9 @@ export const horizonLinks = {
   reimbursementTracker:
     'https://docs.google.com/spreadsheets/d/1uXS1B-9aL74-DSfm2AONPw_z23c0iogGBOjRWx66SRQ/edit?usp=sharing',
   reportingStandards:
-    'https://drive.google.com/drive/folders/1Cci05fpP3DVyO1yszdPoowfiqeEe6-U9?usp=share_link',
+    'https://drive.google.com/drive/folders/1Cci05fpP3DVyO1yszdPoowfiqeEe6-U9?usp=sharing',
+  aeppAppendices:
+    'https://drive.google.com/drive/folders/1Q3Rdyvjp6q80nqWMT17CpcP6BuRl4Ya6?usp=sharing',
   safGuidelines:
     'https://drive.google.com/file/d/1LjnPlnAPGCHUf6onCn_gE4aOpBH_YfaQ/view?usp=sharing',
 };
@@ -439,6 +441,13 @@ export const d3Resources = [
     label: 'AIESEC Reporting Standards (Folder)',
     description: 'GFB reporting formats, categories & visual standards',
     url: horizonLinks.reportingStandards,
+    tone: 'indigo',
+  },
+  {
+    icon: '📄',
+    label: 'AEPP Contract Appendices',
+    description: 'Refund terms and contract appendices for scenario planning',
+    url: horizonLinks.aeppAppendices,
     tone: 'indigo',
   },
   {

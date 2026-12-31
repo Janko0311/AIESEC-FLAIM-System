@@ -1,0 +1,88 @@
+SOURCE: /Users/jankocheng/Desktop/cursor project/FLAIM intranet/backend/docs/2627 | HSUHK | FLAIM | Project Tasksheet-2.docx
+
+AIESEC in HSUHK, Session 2026-2027
+Project Horizon
+(Finance, Legal, Administration, and Information Management)
+Objective:
+To strengthen HSUHK operations, smooth handovers, and future growth, members will build an AHK WordPress site for Session 2728 launch, an internal Lead, CC, and EP tracker with a dashboard (ect via Google Apps Script), and a  financial risk report covering statements and survival scenarios for an intangible non-profit service. Members will build skills in WordPress, automation, financial reporting, scenario planning, and coordination, while cultivating ownership, excellence, and sustainability.
+Project Advisor:
+Ms. Heid Chan, Expansion Vice President of Finance, Legal, Administration, and Information Management, Session 2026-2027
+Project Timeline:
+=== TABLE ===
+2026 Dec W3 | Project Release
+30th Dec 2026 | Submission Deadline for Project Proposal
+2026 Dec W4 - 2027 Feb W2 | Bi-weekly Catch-up w/ Project Advisor(s)
+13th Feb 2027 | Submission Deadline for Project Deliverables*
+20th-21st Feb 2027 (ICON’27) | Project Presentation
+=== END TABLE ===
+
+*You are required to upload a presentation deck to [00 | Submission Folder](https://drive.google.com/drive/folders/1hf95_s5FVPkvCuU7WjUAaIt5F0v8xF-W?usp=drive_link) by the submission deadline.
+Project Proposal ()
+Requirement:
+- Task Breakdown: Breakdown each of the deliverables into track-able and actionable tasks
+- Timeline Mapping: Mark the starting and ending dates for every task
+- HR Allocation: Allocate the people in charge (PIC) for every task
+Instruction:
+Fill in the respective Gantt chart with your proposed timeline and HR allocation by 30th Dec 2026. (The sheet will be locked after deadline)
+Project Deliverables:
+=== TABLE ===
+Deliverable 1: AHK Website (WordPress - AIESEC in HSUHK) | Build a website on WordPress (as requested by AHK, which hosts the site) introducing AIESEC in HSUHK, including HSUHK phone number, location, structure, and apply link (referencing other university LCs as examples), handed over by the VP to MC for launch in Session 2728.
+Deliverable 2: Internal Lead & EP Tracker (Google Apps Script) | Build an internal Lead and EP progress tracker (preferably using Google Apps Script; Google Sheets or Notion also permissible) with a required dashboard and CC progress tracking for the Lead tracker, inspired by the Member Screening tool (where members do not know/cannot know what is asked) and solving broken, delayed AHK Google Sheet tracking.
+Deliverable 3: Financial Risk Report / (As at 30 Nov) | Prepare a financial risk report using data as of 30 Nov (with access to track reimbursement forms and invoices and check the EP tracker), including a Profit & Loss statement, Statement of Financial Position, and risk analysis across different performance scenarios (low oGX or high performance).
+=== END TABLE ===
+
+Deliverable 1: AHK WordPress Website (AIESEC in HSUHK)
+Requirement -
+Website must include:
+About / Intro to AIESEC in HSUHK: Brief, clear overview of who AIESEC in HSUHK is and what members/EPs experience.
+Contact & Location: AIESEC in HSUHK phone number and location details (plus AHK/HSUHK contact info as confirmed with you and AHK).
+Structure: Clear breakdown of HSUHK's organizational structure and departments (such as oGX, Branding & Marketing, FLAIM, and Talent Management).
+Sign-up Link: Prominent call-to-action button/link directing applicants to the recruitment/application form.
+Your Reference:
+AHK website: [AIESEC Hong Kong](https://aiesec.hk/)
+WordPress Admin: [https://aiesec.hk/admin/](https://aiesec.hk/admin/)
+Guideline on WordPress: [AHK BM 2526 | Basics of Wordpress [bit.ly/AHKWordpressEd]](https://docs.google.com/presentation/d/1WOEN6wMweYGo9rZaXfYoidsh8QNLk3D8ugGuAT9bBiM/edit?slide=id.g22ea9e4b6ef_0_567#slide=id.g22ea9e4b6ef_0_567)
+You Should:
+- Draft the page copy and section layout first, confirming exact HSUHK phone/location/structure/apply details with you (VP) and AHK.
+- Build it cleanly inside AHK's WordPress setup (using simple blocks/sections that are easy for MC to edit later).
+- Test all links, mobile layout, and buttons before handing over to MC for the Session 2728 launch.
+Deliverable 2: Internal Lead & EP Tracker
+Requirement -
+User Friendly , clean and efficient
+Format : Website/ Tracker in Google sheet/ Notion/ any software are safe
+Tracker must include:
+Mandatory Dashboard: A clear visual dashboard showing overall Lead and EP progress, key counts/funnel stages, and current status at a glance.
+Lead Tracker (with CC Progress): Tracks leads through stages and explicitly includes CC progress (e.g., CC scheduled/done and follow-up status) alongside lead progression.
+EP Tracker: Tracks EP progress and status updates cleanly without delays or broken formulas.
+Your Reference:
+- Website abridged general view
+- Transition/ Having consultant chat with LTs
+Suggested Action Step:
+- Confirm the exact Lead stages, CC tracking fields, EP fields, and hidden/restricted fields with you (VP) first.
+- Build the tracker and Dashboard in Google Apps Script (connected to clean data storage), making sure member-facing views hide restricted questions/fields.
+- Test with sample/real records and check that the dashboard and CC/EP progress update smoothly without lag or errors.
+Deliverable 3 - Financial Risk Report as at 30 November 2026
+Requirement -
+2 report is required
+- Profit & Loss Statement: Summarize revenues, expenses, and net result as at 30 Nov 2026 cleanly and accurately.
+- Revenue Maximization Discussion: Include a dedicated point for the team to discuss how to maximize revenue—for example, applying for SAF (Student Activities Fund / university funding), optimizing conversion/collection, and exploring practical funding/revenue avenues suitable for a non-profit organization.
+- Scenario Risk Analysis:
+Analyze financial risks under different performance scenarios—including low vs. high performance of exchange project sign-ups, applications, and approvals (such as cash flow tightness/shortfalls if number of EP is low vs. operational/delivery/cost/invoice pressures if performance is high), as well as EP crisis / sudden refund requests and sudden internal or external financial crises.
+Hints:
+Have the team analyze what happens in each scenario—keeping in mind that exchange projects are an intangible service and AIESEC is a non-profit-making organization—and propose practical survival and mitigation steps (such as clear refund terms/criteria, cash reserves/cost controls, contingency planning, and steady operations) so the LC can survive and stay sustainable.
+Your Reference:
+Profit & Loss Statement +Statement of Financial Position : [FLAIM- P&L Template](https://docs.google.com/spreadsheets/d/1AKXD-onky6erS-qwviNFx5qUzDyJl1XJ57IfPsxvGjs/edit?gid=1958287083#gid=1958287083)
+Reimbursement Tracker : [2627 I HSU I FLAIM I Reimbursemnt Master Tracker](https://docs.google.com/spreadsheets/d/1uXS1B-9aL74-DSfm2AONPw_z23c0iogGBOjRWx66SRQ/edit?resourcekey=&gid=0#gid=0)
+AIESEC international reporting standards: [5. Reporting Standards](https://drive.google.com/drive/folders/1Cci05fpP3DVyO1yszdPoowfiqeEe6-U9?usp=sharing)
+AEPP : [Contract Appendices](https://drive.google.com/drive/folders/1Q3Rdyvjp6q80nqWMT17CpcP6BuRl4Ya6?usp=sharing)
+SAF: [Student org_SAF_Application Guidelines__effective from Sep 2025.pdf](https://drive.google.com/file/d/1LjnPlnAPGCHUf6onCn_gE4aOpBH_YfaQ/view?usp=drive_link)
+=== HYPERLINKS ===
+- 00 | Submission Folder: https://drive.google.com/drive/folders/1hf95_s5FVPkvCuU7WjUAaIt5F0v8xF-W?usp=drive_link
+- AIESEC Hong Kong: https://aiesec.hk/
+- https://aiesec.hk/admin/: https://aiesec.hk/admin/
+- AHK BM 2526 | Basics of Wordpress [bit.ly/AHKWordpressEd]: https://docs.google.com/presentation/d/1WOEN6wMweYGo9rZaXfYoidsh8QNLk3D8ugGuAT9bBiM/edit?slide=id.g22ea9e4b6ef_0_567#slide=id.g22ea9e4b6ef_0_567
+- FLAIM- P&L Template: https://docs.google.com/spreadsheets/d/1AKXD-onky6erS-qwviNFx5qUzDyJl1XJ57IfPsxvGjs/edit?gid=1958287083#gid=1958287083
+- 2627 I HSU I FLAIM I Reimbursemnt Master Tracker: https://docs.google.com/spreadsheets/d/1uXS1B-9aL74-DSfm2AONPw_z23c0iogGBOjRWx66SRQ/edit?resourcekey=&gid=0#gid=0
+- 5. Reporting Standards: https://drive.google.com/drive/folders/1Cci05fpP3DVyO1yszdPoowfiqeEe6-U9?usp=sharing
+- Contract Appendices: https://drive.google.com/drive/folders/1Q3Rdyvjp6q80nqWMT17CpcP6BuRl4Ya6?usp=sharing
+- Student org_SAF_Application Guidelines__effective from Sep 2025.pdf: https://drive.google.com/file/d/1LjnPlnAPGCHUf6onCn_gE4aOpBH_YfaQ/view?usp=drive_link

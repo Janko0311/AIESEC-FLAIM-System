@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import Dashboard from '../pages/Dashboard';
@@ -95,12 +95,8 @@ describe('Dashboard Project Horizon launchpad', () => {
       screen.getByText(/submitting a working Google Apps Script prototype/i),
     ).toBeInTheDocument();
 
-    // Assistant internal action returns to the matching tab as well
-    const dialogButton = screen.getByRole('button', { name: /打开 Project Horizon 小助手/i });
-    await user.click(dialogButton);
-    const dialog = screen.getByRole('dialog', { name: /Project Horizon 小助手/i });
-    await user.click(within(dialog).getByRole('tab', { name: 'Janko 专属' }));
-    await user.click(within(dialog).getByRole('button', { name: /前往 D1 查看完整清单/i }));
+    // Switching to D1 sub-view works from the same workspace
+    await user.click(screen.getByRole('tab', { name: /D1: AHK Website/i }));
 
     expect(screen.getByRole('tab', { name: /D1: AHK Website/i })).toHaveAttribute(
       'aria-selected',

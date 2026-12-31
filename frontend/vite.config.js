@@ -3,6 +3,26 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+        // Keep the /api prefix: FastAPI serves /api/health, /api/chat and
+        // /api/starters (plus unprefixed aliases for safety).
+        rewrite: (path) => path,
+      },
+    },
+  },
+  preview: {
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+        rewrite: (path) => path,
+      },
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',
